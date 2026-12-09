@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Cheyy ♡</title>
+<style>
+  :root {
+    --pink-soft: #fce8f0;
+    --pink-main: #c97396;
+    --pink-dark: #a85477;
+    --cream: #fffbfc;
+    --ink: #5a424e;
+    --muted: #8a6f7c;
+    --border-glass: rgba(255, 255, 255, 0.88);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: 
+      radial-gradient(circle at 15% 20%, rgba(255, 214, 231, 0.7) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(220, 230, 255, 0.75) 0%, transparent 45%),
+      linear-gradient(135deg, #fff6fa 0%, #f7e4ed 50%, #e7ecf9 100%);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Tuyết rơi và ánh sao */
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .snow i {
+    position: absolute;
+    top: -24px;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 192, 219, 0.8);
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.95; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(108vh) translateX(25px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Khung thẻ chính (Glassmorphism) */
+  .card, .page-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 460px);
+    padding: 36px 26px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.84);
+    border: 1.5px solid var(--border-glass);
+    border-radius: 32px;
+    box-shadow: 
+      0 20px 50px rgba(173, 114, 143, 0.16),
+      inset 0 0 24px rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .page-card {
+    width: min(100%, 520px);
+    padding: 26px 22px 28px;
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Họa tiết lấp lánh góc thẻ */
+  .sparkle {
+    position: absolute;
+    color: #d69bb4;
+    font-size: 18px;
+    pointer-events: none;
+    animation: twinkle 2.8s ease-in-out infinite alternate;
+  }
+  .s1 { top: 22px; left: 26px; animation-delay: 0s; }
+  .s2 { top: 38px; right: 28px; animation-delay: 0.9s; }
+  .s3 { bottom: 26px; left: 32px; animation-delay: 1.6s; }
+  .s4 { bottom: 32px; right: 28px; animation-delay: 2.1s; }
+
+  @keyframes twinkle {
+    0% { opacity: 0.4; transform: scale(0.85) rotate(-8deg); }
+    100% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+  }
+
+  /* Typography */
+  .tag {
+    font: 600 10.5px/1 Arial, sans-serif;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: #c2809b;
+  }
+
+  h1 {
+    font-size: clamp(35px, 9vw, 50px);
+    line-height: 1.05;
+    margin: 12px 0 8px;
+    background: linear-gradient(135deg, #b86285, #d685a5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: normal;
+  }
+
+  .name {
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .ornament {
+    font-size: 17px;
+    color: #cfa0b4;
+    letter-spacing: 7px;
+    margin: 8px 0;
+  }
+
+  /* Cây thông nhún nhẹ + hào quang */
+  .tree-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 6px 0 10px;
+  }
+
+  .tree-glow {
+    position: absolute;
+    inset: 10%;
+    background: radial-gradient(circle, rgba(255, 223, 148, 0.55) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(8px);
+    animation: pulseGlow 2.5s ease-in-out infinite alternate;
+  }
+
+  .tree {
+    position: relative;
+    font-size: 62px;
+    line-height: 1.15;
+    filter: drop-shadow(0 8px 12px rgba(187, 130, 155, 0.35));
+    animation: floatTree 3.2s ease-in-out infinite;
+  }
+
+  @keyframes floatTree {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes pulseGlow {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1.15); opacity: 0.95; }
+  }
+
+  .intro {
+    font: 14px/1.7 Arial, sans-serif;
+    color: var(--muted);
+    max-width: 330px;
+    margin: 6px auto 18px;
+  }
+
+  /* Ô nhập tên người chúc ở trang đầu */
+  .sender-box {
+    max-width: 320px;
+    margin: 0 auto 18px;
+    text-align: left;
+  }
+
+  .sender-label {
+    display: block;
+    font: 600 12px Arial, sans-serif;
+    color: #9e6b82;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    border: 1.5px solid #edd0dc;
+    border-radius: 999px;
+    padding: 11px 18px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    font: 14px Arial, sans-serif;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--pink-main);
+    box-shadow: 0 0 0 4px rgba(201, 115, 150, 0.14);
+  }
+
+  /* Nút bấm */
+  button {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 26px;
+    background: linear-gradient(135deg, #cc789a, #b56183);
+    color: #fff;
+    font: 600 13.5px/1 Arial, sans-serif;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(196, 114, 148, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+  }
+
+  button:hover:not(:disabled)::after {
+    left: 140%;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 24px rgba(196, 114, 148, 0.45);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Đường dẫn mở trang danh sách lời chúc */
+  .nav-link-wrap {
+    margin-top: 16px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 13px Arial, sans-serif;
+    color: #b56183;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #ecc6d6;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .nav-link:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(196, 114, 148, 0.18);
+  }
+
+  .badge-count {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #c97396;
+    color: #fff;
+    font-size: 11px;
+  }
+
+  footer {
+    margin-top: 22px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2.5px;
+    color: #b592a1;
+  }
+
+  /* Các màn hình phụ */
+  .page-screen {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .back {
+    padding: 8px 15px;
+    font-size: 12px;
+    background: rgba(185, 154, 170, 0.88);
+    box-shadow: none;
+  }
+
+  .sender-pill {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: #fcebf2;
+    border: 1px solid #ecc6d6;
+    font: 600 12px Arial, sans-serif;
+    color: #b56183;
+    margin-bottom: 8px;
+  }
+
+  .sub-title {
+    font-weight: normal;
+    color: var(--pink-main);
+    font-size: 21px;
+    margin: 4px 0 6px;
+  }
+
+  .helper-text {
+    font: 13px/1.55 Arial, sans-serif;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+    border: 1.5px solid #edd0dc;
+    border-radius: 18px;
+    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font: 14px/1.6 Arial, sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  textarea:focus {
+    border-color: var(--pink-main);
+    box-shadow: 0 0 0 4px rgba(201, 115, 150, 0.12);
+  }
+
+  /* Khối ghi âm */
+  .record-box {
+    margin-top: 14px;
+    padding: 15px 14px;
+    background: rgba(252, 242, 246, 0.78);
+    border: 1px dashed #e2bfd0;
+    border-radius: 20px;
+  }
+
+  .record-label {
+    font: 600 13px Arial, sans-serif;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d9537f;
+    display: none;
+  }
+
+  .rec-dot.active {
+    display: inline-block;
+    animation: blinkRec 1s infinite;
+  }
+
+  @keyframes blinkRec {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.8); }
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-stop {
+    background: #9f8492;
+  }
+
+  .record-status {
+    font: 12px Arial, sans-serif;
+    color: #937382;
+    margin-top: 9px;
+    min-height: 16px;
+  }
+
+  audio {
+    width: 100%;
+    height: 38px;
+    margin-top: 10px;
+    border-radius: 999px;
+  }
+
+  #audioPlayback {
+    display: none;
+  }
+
+  .save-wrap {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #c97396, #a85477);
+  }
+
+  .btn-download-file {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 12.5px;
+    background: rgba(168, 134, 152, 0.9);
+    box-shadow: none;
+  }
+
+  .save-status {
+    font: 12.5px/1.55 Arial, sans-serif;
+    color: #9e4f70;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  /* Danh sách lời chúc & ghi âm (Trang 3) */
+  .wish-list {
+    margin-top: 14px;
+    max-height: 56vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    padding-right: 2px;
+  }
+
+  .wish-item {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #efd3df;
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(185, 130, 155, 0.08);
+    animation: cardEnter 0.35s ease;
+  }
+
+  .wish-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .wish-sender {
+    font: 700 14px Arial, sans-serif;
+    color: #b56183;
+  }
+
+  .wish-time {
+    font: 11px Arial, sans-serif;
+    color: #a48a96;
+  }
+
+  .wish-body {
+    font: 14px/1.6 Arial, sans-serif;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .wish-audio-wrap {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #efd3df;
+  }
+
+  .wish-audio-tag {
+    font: 600 11.5px Arial, sans-serif;
+    color: #9e6b82;
+    margin-bottom: 4px;
+  }
+
+  .wish-item audio {
+    display: block;
+    margin-top: 4px;
+    height: 36px;
+  }
+
+  .empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--muted);
+    font: 13.5px/1.6 Arial, sans-serif;
+    background: rgba(252, 242, 246, 0.65);
+    border-radius: 20px;
+    border: 1px dashed #e2bfd0;
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+
+<!-- TRANG 1: Trang chủ nhập tên người chúc -->
+<main class="card" id="homePage">
+  <span class="sparkle s1">✧</span>
+  <span class="sparkle s2">✦</span>
+  <span class="sparkle s3">୨ৎ</span>
+  <span class="sparkle s4">✧</span>
+
+  <div class="tag">a little christmas wish</div>
+  <h1>Merry<br>Christmas</h1>
+  <p class="name">dear Cheyy ♡</p>
+  <div class="ornament">✧･ﾟ: *✧･ﾟ:*</div>
+
+  <div class="tree-wrap">
+    <div class="tree-glow"></div>
+    <div class="tree">🎄</div>
+  </div>
+
+  <p class="intro">Một món quà nhỏ dành riêng cho Cheyy<br>trong mùa Giáng Sinh thật dịu dàng này.</p>
+
+  <div class="sender-box">
+    <label class="sender-label" for="senderNameInput">✨ Tên của bạn (người gửi lời chúc)</label>
+    <input type="text" id="senderNameInput" maxlength="40" placeholder="Nhập tên hoặc biệt danh của bạn...">
+  </div>
+
+  <button type="button" id="openBtn" onclick="openWishPage()">Gửi lời chúc cho Cheyy ♡</button>
+
+  <div class="nav-link-wrap">
+    <a href="#danh-sach" class="nav-link" onclick="openListPage(event)">
+      💌 Xem danh sách lời chúc & ghi âm <span class="badge-count" id="wishCountBadge">0</span>
+    </a>
+  </div>
+
+  <footer>MADE WITH ♡ JUST FOR CHEYY</footer>
+</main>
+
+<!-- TRANG 2: Viết lời chúc & Ghi âm 30s -->
+<section class="page-screen" id="wishPage" aria-label="Trang gửi lời chúc">
+  <div class="page-card">
+    <div class="top-bar">
+      <button type="button" class="back" onclick="goHome()">← Trang chủ</button>
+      <a href="#danh-sach" class="nav-link" style="padding: 7px 13px; font-size: 12px;" onclick="openListPage(event)">
+        💌 Danh sách (<span id="wishCountBadge2">0</span>)
+      </a>
+    </div>
+
+    <div class="sender-pill" id="displaySenderTag">Người gửi: Bạn ẩn danh ♡</div>
+    <h1 style="font-size: 32px; margin: 4px 0;">Gửi Cheyy ♡</h1>
+    <div class="ornament">♡ · · · ♡</div>
+
+    <h2 class="sub-title">Bạn muốn chúc Cheyy điều gì?</h2>
+    <p class="helper-text">Viết lời nhắn hoặc gửi Cheyy một đoạn ghi âm tầm 30 giây nhé!</p>
+
+    <textarea id="wishText" maxlength="1200" placeholder="Viết lời chúc gửi Cheyy tại đây..."></textarea>
+
+    <div class="record-box">
+      <div class="record-label">
+        <span class="rec-dot" id="recDot"></span>
+        <span>🎙️ Ghi âm lời chúc (tối đa 30 giây)</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="recordBtn" onclick="startRecording()">Bắt đầu ghi âm</button>
+        <button type="button" id="stopBtn" class="btn-stop" onclick="stopRecording()" disabled>Dừng</button>
+      </div>
+      <p class="record-status" id="recordStatus">Sẵn sàng thu âm giọng nói của bạn ♡</p>
+      <audio id="audioPlayback" controls></audio>
+    </div>
+
+    <div class="save-wrap">
+      <button type="button" id="saveBtn" class="btn-save" onclick="publishWish()">Gửi vào thư mục & đăng lời chúc ♡</button>
+      <button type="button" class="btn-download-file" onclick="downloadBackupFiles()">Tải bản sao (.txt & ghi âm) về máy</button>
+    </div>
+    <p class="save-status" id="saveStatus"></p>
+  </div>
+</section>
+
+<!-- TRANG 3: Danh sách người gửi, lời chúc và ghi âm -->
+<section class="page-screen" id="listPage" aria-label="Danh sách lời chúc và ghi âm">
+  <div class="page-card">
+    <div class="top-bar">
+      <button type="button" class="back" onclick="goHome()">← Trang chủ</button>
+      <button type="button" style="padding: 8px 15px; font-size: 12px;" onclick="openWishPage()">+ Gửi lời chúc</button>
+    </div>
+
+    <div class="tag">christmas wish wall</div>
+    <h1 style="font-size: 31px; margin: 8px 0 4px;">Lời chúc gửi Cheyy ♡</h1>
+    <p class="helper-text" style="margin-bottom: 8px;">Mọi người có thể đọc lời chúc và bấm nghe ghi âm của từng người bên dưới.</p>
+
+    <div class="wish-list" id="wishListContainer"></div>
+  </div>
+</section>
+
+<script>
+/* Dán link Web App (/exec) của Google Apps Script vào dòng dưới đây */
+var SCRIPT_URL = 'DAN_LINK_WEB_APP_EXEC_CUA_BAN_VAO_DAY';
+
+var MAX_SECONDS = 30;
+var STORAGE_KEY = 'cheyy_christmas_wishes_v1';
+var recorder = null;
+var chunks = [];
+var audioBlob = null;
+var audioDataUrl = null;
+var timerId = null;
+var seconds = 0;
+
+function getWishes() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [
+    {
+      id: 1,
+      sender: 'Ông Già Noel 🎅',
+      message: 'Chúc Cheyy một mùa Giáng Sinh thật ấm áp, nhiều niềm vui và luôn rạng rỡ như những ánh sao nhé! ♡',
+      audio: null,
+      duration: 0,
+      time: 'Mùa Giáng Sinh 2026'
+    }
+  ];
+}
+
+function saveWishesToStorage(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function updateBadges() {
+  var count = getWishes().length;
+  var b1 = document.getElementById('wishCountBadge');
+  var b2 = document.getElementById('wishCountBadge2');
+  if (b1) b1.textContent = count;
+  if (b2) b2.textContent = count;
+}
+
+function hideAllPages() {
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+  }
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('wishPage').style.display = 'none';
+  document.getElementById('listPage').style.display = 'none';
+}
+
+function goHome() {
+  hideAllPages();
+  document.getElementById('homePage').style.display = 'block';
+  updateBadges();
+  try { history.replaceState(null, '', '#'); window.scrollTo(0, 0); } catch (e) {}
+}
+
+function openWishPage() {
+  var senderInput = document.getElementById('senderNameInput');
+  var senderName = senderInput && senderInput.value.trim() ? senderInput.value.trim() : 'Bạn ẩn danh ♡';
+  document.getElementById('displaySenderTag').textContent = 'Người gửi: ' + senderName;
+  document.getElementById('saveStatus').textContent = '';
+
+  hideAllPages();
+  document.getElementById('wishPage').style.display = 'flex';
+  updateBadges();
+  try { history.replaceState(null, '', '#gui-loi-chuc'); window.scrollTo(0, 0); } catch (e) {}
+}
+
+function openListPage(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  hideAllPages();
+  renderWishList();
+  document.getElementById('listPage').style.display = 'flex';
+  try { history.replaceState(null, '', '#danh-sach'); window.scrollTo(0, 0); } catch (err) {}
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderWishList() {
+  var container = document.getElementById('wishListContainer');
+  var wishes = getWishes();
+  updateBadges();
+
+  if (!wishes || wishes.length === 0) {
+    container.innerHTML = '<div class="empty-state">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc cho Cheyy nhé! ♡</div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < wishes.length; i++) {
+    var item = wishes[i];
+    html += '<div class="wish-item">';
+    html += '  <div class="wish-item-head">';
+    html += '    <span class="wish-sender">✦ ' + escapeHtml(item.sender) + '</span>';
+    html += '    <span class="wish-time">' + escapeHtml(item.time || '') + '</span>';
+    html += '  </div>';
+    if (item.message) {
+      html += '  <div class="wish-body">' + escapeHtml(item.message) + '</div>';
+    }
+    if (item.audio) {
+      html += '  <div class="wish-audio-wrap">';
+      html += '    <div class="wish-audio-tag">🎙️ Ghi âm lời chúc (' + (item.duration || 0) + 's)</div>';
+      html += '    <audio controls preload="metadata" src="' + item.audio + '"></audio>';
+      html += '  </div>';
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function startRecording() {
+  var recordBtn = document.getElementById('recordBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var statusEl = document.getElementById('recordStatus');
+  var playback = document.getElementById('audioPlayback');
+  var recDot = document.getElementById('recDot');
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    statusEl.textContent = 'Trình duyệt này chưa hỗ trợ ghi âm. Hãy mở bằng Chrome hoặc Safari nhé.';
+    return;
+  }
+
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+    chunks = [];
+    seconds = 0;
+    audioBlob = null;
+    audioDataUrl = null;
+    playback.style.display = 'none';
+
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = function(e) {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+    recorder.onstop = function() {
+      audioBlob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+      playback.src = URL.createObjectURL(audioBlob);
+      playback.style.display = 'block';
+
+      var reader = new FileReader();
+      reader.onloadend = function() {
+        audioDataUrl = reader.result;
+      };
+      reader.readAsDataURL(audioBlob);
+
+      stream.getTracks().forEach(function(track) { track.stop(); });
+      clearInterval(timerId);
+      if (recDot) recDot.classList.remove('active');
+      statusEl.textContent = 'Đã thu âm xong (' + seconds + 's)! Bạn có thể nghe lại bên dưới.';
+      recordBtn.disabled = false;
+      recordBtn.textContent = 'Ghi âm lại';
+      stopBtn.disabled = true;
+    };
+
+    recorder.start();
+    recordBtn.disabled = true;
+    stopBtn.disabled = false;
+    if (recDot) recDot.classList.add('active');
+    statusEl.textContent = 'Đang ghi âm: 00:00 / 00:' + MAX_SECONDS;
+
+    timerId = setInterval(function() {
+      seconds++;
+      var secStr = seconds < 10 ? '0' + seconds : '' + seconds;
+      statusEl.textContent = 'Đang ghi âm: 00:' + secStr + ' / 00:' + MAX_SECONDS;
+      if (seconds >= MAX_SECONDS && recorder.state === 'recording') {
+        recorder.stop();
+      }
+    }, 1000);
+  }).catch(function() {
+    statusEl.textContent = 'Bạn cần cấp quyền micro (và mở link https) để bắt đầu ghi âm nhé.';
+  });
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+  }
+}
+
+function finishLocalPublish(senderName, message, audioSrc, durationSec) {
+  var now = new Date();
+  var timeStr = String(now.getHours()).padStart(2, '0') + ':' +
+                String(now.getMinutes()).padStart(2, '0') + ' · ' +
+                now.getDate() + '/' + (now.getMonth() + 1);
+
+  var newItem = {
+    id: Date.now(),
+    sender: senderName,
+    message: message,
+    audio: audioSrc,
+    duration: durationSec,
+    time: timeStr
+  };
+
+  var list = getWishes();
+  list.unshift(newItem);
+  saveWishesToStorage(list);
+
+  document.getElementById('wishText').value = '';
+  audioBlob = null;
+  audioDataUrl = null;
+  seconds = 0;
+  document.getElementById('audioPlayback').style.display = 'none';
+  document.getElementById('recordStatus').textContent = 'Sẵn sàng thu âm giọng nói của bạn ♡';
+  document.getElementById('recordBtn').textContent = 'Bắt đầu ghi âm';
+  document.getElementById('saveBtn').disabled = false;
+
+  openListPage();
+}
+
+function publishWish() {
+  var senderInput = document.getElementById('senderNameInput');
+  var senderName = senderInput && senderInput.value.trim() ? senderInput.value.trim() : 'Bạn ẩn danh ♡';
+  var message = document.getElementById('wishText').value.trim();
+  var saveStatus = document.getElementById('saveStatus');
+  var saveBtn = document.getElementById('saveBtn');
+
+  if (!message && !audioBlob) {
+    saveStatus.textContent = 'Bạn hãy viết lời chúc hoặc thu âm ít nhất một nội dung trước nhé ♡';
+    return;
+  }
+
+  var currentAudioSrc = audioDataUrl || (audioBlob ? URL.createObjectURL(audioBlob) : null);
+  var currentDuration = seconds;
+
+  /* Nếu chưa dán link Apps Script thì vẫn lưu vào danh sách trên máy bình thường */
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf('http') !== 0) {
+    finishLocalPublish(senderName, message, currentAudioSrc, currentDuration);
+    return;
+  }
+
+  saveBtn.disabled = true;
+  saveStatus.textContent = 'Đang gửi lời chúc & ghi âm vào thư mục Drive...';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      sender: senderName,
+      message: message,
+      audioBase64: audioDataUrl || ''
+    })
+  }).then(function() {
+    finishLocalPublish(senderName, message, currentAudioSrc, currentDuration);
+  }).catch(function() {
+    saveStatus.textContent = 'Không kết nối được tới Google Drive, kiểm tra mạng và thử lại nhé!';
+    saveBtn.disabled = false;
+  });
+}
+
+function downloadBackupFiles() {
+  var senderInput = document.getElementById('senderNameInput');
+  var senderName = senderInput && senderInput.value.trim() ? senderInput.value.trim() : 'Bạn ẩn danh';
+  var message = document.getElementById('wishText').value.trim();
+  var saveStatus = document.getElementById('saveStatus');
+
+  if (!message && !audioBlob) {
+    saveStatus.textContent = 'Bạn hãy viết lời chúc hoặc thu âm trước khi tải file nhé ♡';
+    return;
+  }
+
+  if (message) {
+    var textBlob = new Blob(['Người gửi: ' + senderName + '\nLời chúc Giáng Sinh gửi Cheyy ♡\n\n' + message], { type: 'text/plain;charset=utf-8' });
+    var textUrl = URL.createObjectURL(textBlob);
+    var a = document.createElement('a');
+    a.href = textUrl;
+    a.download = 'loi-chuc-tu-' + senderName.replace(/\s+/g, '-') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(textUrl);
+  }
+
+  if (audioBlob) {
+    setTimeout(function() {
+      var ext = audioBlob.type.indexOf('mp4') !== -1 ? 'm4a' : 'webm';
+      var audioUrl = URL.createObjectURL(audioBlob);
+      var a = document.createElement('a');
+      a.href = audioUrl;
+      a.download = 'ghi-am-tu-' + senderName.replace(/\s+/g, '-') + '.' + ext;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(audioUrl);
+    }, message ? 400 : 0);
+  }
+
+  saveStatus.textContent = 'Đã tải bản sao về thiết bị của bạn ♡';
+}
+
+try {
+  var snow = document.getElementById('snow');
+  var icons = ['❄', '✧', '·', '✦'];
+  for (var n = 0; n < 36; n++) {
+    var f = document.createElement('i');
+    f.textContent = icons[n % icons.length];
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (9 + Math.random() * 12) + 'px';
+    f.style.animationDuration = (7 + Math.random() * 9) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(f);
+  }
+  updateBadges();
+  if (window.location.hash === '#danh-sach') {
+    openListPage();
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
